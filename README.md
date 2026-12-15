@@ -4,7 +4,7 @@ CrumpleOS is a Debian-based operating system for a home NAS or small server. Its
 
 ## Getting started
 
-1. **Install the OS.** If CrumpleOS is already installed, skip to the next step. Otherwise, obtain the CrumpleOS disk image and the matching installer ISO and access details from your distributor. Follow the [live installer guide](installer/README.md) to write the raw disk image (`.img` or `.img.gz`) to your target disk. Installation replaces the contents of that disk.
+1. **Install the OS.** If CrumpleOS is already installed, skip to the next step. Otherwise, obtain the CrumpleOS disk image and the matching installer ISO and access details from your distributor. Follow the [live installer guide](installer/README.md) to write the disk image (`.img`, `.img.gz`, or `.img.xz`) to your target disk. Installation replaces the contents of that disk.
 2. **Open the dashboard.** Connect the machine to the network and open `https://crumple.local/` if local discovery resolves it. Otherwise, look up the machine's address in your router's DHCP leases and use `https://<appliance-ip>/`. CrumpleOS generates a self-signed certificate on first boot, so verify the appliance's identity before accepting a browser certificate exception.
 3. **Complete setup.** On the welcome page, select **Setup**, enter your name, username, and password, and choose the device hostname. The final screen opens the dashboard. Use the appliance's IP address if local discovery has yet to pick up the new hostname.
 4. **Prepare data storage.** In **Settings → Storage**, create or select a partition on a data disk and mount it. Open **Locations** to configure where Docker apps, VM disks, and ISO images should live.
