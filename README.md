@@ -26,6 +26,8 @@ Managed partitions mount by filesystem UUID under `/media/<filesystem-label>`. T
 
 **File Manager** is available to signed-in users. Browse mounted volumes, upload and download files, create folders, and use multiselect, cut, copy, paste, rename, and delete. Uploads and folder creation require a destination inside a mounted volume. Linux ownership and permissions govern access. Uploaded files and newly created folders are owned by the signed-in user who created them.
 
+Use **Search by name** to find files and folders by part of their name. From **Mounted storage**, search covers all mounted volumes. From a folder, it covers that folder and its subfolders. Use the results to download a file, open a folder, or jump to the containing folder. Search follows the same access permissions as browsing.
+
 ### Networking and system settings
 
 - **Network** manages NetworkManager interfaces and saved connections. Edit IPv4 assignment (automatic/DHCP or manual), DNS, and adapter MTU where supported. Set the hostname and optional DNS domain. To make a host bridge available to CrumpleVM, select an adapter in Network settings and confirm the change while the dashboard is reachable.
