@@ -1,5 +1,22 @@
 # CrumpleOS changelog
 
+## v0.4 (2012-12-16)
+
+### File Manager
+
+- Added case-insensitive search for partial file and folder names. Search all mounted volumes or narrow the search to the current folder and its subfolders. Download matching files or open their containing folders directly from the results.
+
+### Apps
+
+- Umbrel-format apps can use variables from declared dependencies. CrumpleOS checks that required apps are installed and running, connects their containers, and prevents removal of apps that are still required.
+- Maintained packages can use `crumple-compat.yml` to seed missing data files and set container environment variables in place of reviewed lifecycle hooks.
+- The app catalog can load an Umbrel-format archive from a configured HTTPS URL, allowing a hosted CrumpleOS catalog to reuse existing app IDs and preserve installed data.
+
+### CrumpleVM
+
+- Added a Secure Boot setting for UEFI VMs. New UEFI VMs default to Secure Boot off so they can boot unsigned installation ISOs.
+- If an installer reports **Access Denied** at UEFI boot, shut down the VM, disable Secure Boot, and select **Installer ISO first**. Changing Secure Boot on an existing VM initializes fresh UEFI variables and can reset its boot entries.
+
 ## v0.3 (2012-12-16)
 
 ### Notifications
