@@ -1,5 +1,12 @@
 # CrumpleOS changelog
 
+## v0.5 (2012-12-16)
+
+### Apps
+
+- CrumpleOS now uses its own curated app catalog. Packages with unresolved dependencies, lifecycle hooks, or host requirements are held for review.
+- For the first stable release, we recommend a fresh installation. If you reuse a prerelease installation, back up the data you want to keep, reset CrumpleOS settings, and clear old CrumpleOS-managed app data before reinstalling apps.
+
 ## v0.4 (2012-12-16)
 
 ### File Manager
