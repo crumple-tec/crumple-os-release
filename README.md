@@ -49,7 +49,7 @@ Use **Search by name** to find files and folders by part of their name. From **M
 
 ### Apps and virtual machines
 
-- **App Store** reads the live [Umbrel app catalog](https://github.com/getumbrel/umbrel-apps). Configure an application volume before installing apps. CrumpleOS uses Docker Compose to run curated app definitions and stores app data beneath `CrumpleApps` on the selected volume. A desktop app icon opens its web interface. The administrator options menu provides start and stop, autostart, settings, logs, and uninstall with an optional app-data removal checkbox. App settings let you edit environment variables and mount existing folders from your storage. The store marks available updates and lets administrators review and apply them.
+- **App Store** uses the maintained CrumpleOS catalog. Configure an application volume before installing apps. CrumpleOS uses Docker Compose to run curated app definitions and stores app data beneath `CrumpleApps` on the selected volume. A desktop app icon opens its web interface. The administrator options menu provides start and stop, autostart, settings, logs, and uninstall with an optional app-data removal checkbox. App settings let you edit environment variables and mount existing folders from your storage. The store marks available updates and lets administrators review and apply them.
 - **CrumpleVM** uses libvirt and QEMU. Configure VM storage and the ISO library in **Settings → Storage → Locations**. Create a VM with its basic hardware and boot settings, then edit advanced settings as needed. Use the browser console for interactive access. Choose a host bridge for bridged networking when one has been configured. VM files are stored under `CrumpleVM` on the selected volume.
 
 ## Troubleshooting
