@@ -30,7 +30,7 @@ Managed partitions mount by filesystem UUID under `/media/<filesystem-label>`. T
 
 - **Network** manages NetworkManager interfaces and saved connections. Edit IPv4 assignment (automatic/DHCP or manual), DNS, and adapter MTU where supported. Set the hostname and optional DNS domain. To make a host bridge available to CrumpleVM, select an adapter in Network settings and confirm the change while the dashboard is reachable.
 - **Users and groups** manages accounts and memberships used by appliance services. Administrative settings, shutdown, and reboot require an administrator account.
-- **System Update** accepts a Rugix `.rugixb` bundle uploaded through the browser. This update method skips bundle verification. Use only an update bundle supplied through your trusted distribution channel.
+- **System Update** can check crumple-os.com for a release newer than the installed version. Review the version and confirm to download and install it. You can also upload a Rugix `.rugixb` bundle through the browser. This update method skips bundle verification. Use only an update bundle supplied through your trusted distribution channel.
 - **Factory Reset** clears persistent appliance state and reboots into first-run setup. Accounts, saved network configuration, and mount entries are removed. Files on separately managed data disks remain on those disks. Back up the settings and data you need before resetting.
 
 ### Services
@@ -42,6 +42,8 @@ Managed partitions mount by filesystem UUID under `/media/<filesystem-label>`. T
 | **SMB** | Samba enablement, workgroup, supported SMB protocol range, and network discovery. Share a whole mounted volume or an existing directory within one. Assign user or group access with read-only or read/write permissions. Filesystem permissions also apply inside a share. |
 | **Remote** | Enable Tailscale and open its web console to connect the appliance to a Tailnet. Disable it when remote access is unnecessary. |
 | **Shared Folder Sync** | Create, edit, pause, or remove scheduled rsync jobs. Jobs can push, pull, or run in both directions. |
+
+**Settings → Notifications** lets administrators enable Pushover with an application token and a user or group key. Choose off, failures only, or successes and failures for system updates, storage jobs, app jobs, File Manager jobs, CrumpleVM requests, and Shared Folder Sync. Save the credentials before sending a test notification.
 
 ### Apps and virtual machines
 
