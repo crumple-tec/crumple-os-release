@@ -1,5 +1,11 @@
 # CrumpleOS changelog
 
+## v0.5.1 (2012-12-17)
+
+### System
+
+- Improves security by removing root login support as we near stable release.
+
 ## v0.5 (2012-12-16)
 
 ### Apps
