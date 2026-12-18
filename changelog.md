@@ -1,5 +1,11 @@
 # CrumpleOS changelog
 
+## v0.7.0 (2026-12-18)
+
+### System Update
+
+- System update bundles are signed at build time. CrumpleOS verifies the signature before applying manual or online updates.
+
 ## v0.6.0 (2026-12-18)
 
 ### Apps
