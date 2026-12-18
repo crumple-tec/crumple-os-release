@@ -1,5 +1,15 @@
 # CrumpleOS changelog
 
+## v0.8.0 (2027-12-18)
+
+### Entertainment Centre
+
+- Administrators can install a signed Debian XFCE desktop from crumple-os.com in **Settings → Entertainment Centre**. The desktop runs in an unprivileged LXC container on x86-64 appliances and includes Firefox ESR and VLC.
+- Enable or disable the desktop, start it automatically at boot, or switch the appliance's monitor between the CrumpleOS console and the desktop.
+- Reset the desktop from the cached image without downloading it again. Reset erases desktop files and settings. Removing the Entertainment Centre also deletes the cached image.
+- Administrators can assign individual USB peripherals to the desktop. Assignments apply at startup. USB hubs and USB storage devices stay with CrumpleOS.
+- A dedicated accessibility edition that starts Orca automatically in XFCE and includes eSpeak NG, the Onboard on-screen keyboard, and a high-contrast theme is included.
+
 ## v0.7.0 (2026-12-18)
 
 ### System Update
