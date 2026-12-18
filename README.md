@@ -6,7 +6,7 @@ CrumpleOS is a Debian-based operating system for a home NAS or small server. Its
 
 1. **Install the OS.** If CrumpleOS is already installed, skip to the next step. Otherwise, obtain the CrumpleOS disk image and the matching installer ISO and access details from your distributor. Follow the [live installer guide](installer/README.md) to write the disk image (`.img`, `.img.gz`, or `.img.xz`) to your target disk. Installation replaces the contents of that disk.
 2. **Open the dashboard.** Connect the machine to the network and open `https://crumple.local/` if local discovery resolves it. Otherwise, look up the machine's address in your router's DHCP leases and use `https://<appliance-ip>/`. CrumpleOS generates a self-signed certificate on first boot, so verify the appliance's identity before accepting a browser certificate exception.
-3. **Complete setup.** On the welcome page, select **Setup**, enter your name, username, and password, and choose the device hostname. The final screen opens the dashboard. Use the appliance's IP address if local discovery has yet to pick up the new hostname.
+3. **Complete setup.** On the welcome page, select **Setup**, enter your name, username, and password, then choose the device hostname and optional domain name. On the next screen, choose how to handle automatic updates. The final screen opens the dashboard. Use the appliance's IP address if local discovery has yet to pick up the new hostname.
 4. **Prepare data storage.** In **Settings → Storage**, create or select a partition on a data disk and mount it. Open **Locations** to configure where Docker apps, VM disks, and ISO images should live.
 5. **Enable services as needed.** The **Services** page controls the Web UI, SSH, SMB, Tailscale remote access, and Shared Folder Sync.
 
@@ -32,7 +32,7 @@ Use **Search by name** to find files and folders by part of their name. From **M
 
 - **Network** manages NetworkManager interfaces and saved connections. Edit IPv4 assignment (automatic/DHCP or manual), DNS, and adapter MTU where supported. Set the hostname and optional DNS domain. To make a host bridge available to CrumpleVM, select an adapter in Network settings and confirm the change while the dashboard is reachable.
 - **Users and groups** manages accounts and memberships used by appliance services. Administrative settings, shutdown, and reboot require an administrator account.
-- **System Update** can check crumple-os.com for a release newer than the installed version. Review the version and confirm to download and install it. You can also upload a Rugix `.rugixb` bundle through the browser. This update method skips bundle verification. Use only an update bundle supplied through your trusted distribution channel.
+- **System Update** can check crumple-os.com for a release newer than the installed version. Review the version and confirm to download and install it. Automatic updates are disabled by default. Choose **Download only** to stage each new release for manual installation or **Download and install** to apply updates automatically and restart. You can also upload a Rugix `.rugixb` bundle through the browser. This update method skips bundle verification. Use only an update bundle supplied through your trusted distribution channel.
 - **Factory Reset** clears persistent appliance state and reboots into first-run setup. Accounts, saved network configuration, and mount entries are removed. Files on separately managed data disks remain on those disks. Back up the settings and data you need before resetting.
 
 ### Services
