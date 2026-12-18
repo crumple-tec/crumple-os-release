@@ -1,6 +1,8 @@
 # CrumpleOS
 
-CrumpleOS is a Debian-based operating system for a home NAS or small server. Its browser dashboard manages storage, file sharing, network connections, Docker apps, and virtual machines. You can install it on an x86-64 machine using the CrumpleOS live installer.
+CrumpleOS is a Debian-based operating system for a home NAS or small server. Its browser dashboard manages storage, file sharing, network connections, Docker apps, virtual machines, and an optional desktop for a connected monitor. You can install it on an x86-64 machine using the CrumpleOS live installer.
+
+See the [changelog](changelog.md) for release notes.
 
 ## Getting started
 
@@ -52,6 +54,18 @@ Use **Search by name** to find files and folders by part of their name. From **M
 - **App Store** uses the maintained CrumpleOS catalog. Configure an application volume before installing apps. CrumpleOS uses Docker Compose to run curated app definitions and stores app data beneath `CrumpleApps` on the selected volume. A desktop app icon opens its web interface. The administrator options menu provides start and stop, autostart, settings, logs, and uninstall with an optional app-data removal checkbox. App settings let you edit environment variables and mount existing folders from your storage. The store marks available updates and lets administrators review and apply them.
 - **CrumpleVM** uses libvirt and QEMU. Configure VM storage and the ISO library in **Settings → Storage → Locations**. Create a VM with its basic hardware and boot settings, then edit advanced settings as needed. Use the browser console for interactive access. Choose a host bridge for bridged networking when one has been configured. VM files are stored under `CrumpleVM` on the selected volume.
 
+### Entertainment Centre
+
+On an x86-64 appliance with a local display, sign in as an administrator and open **Settings → Entertainment Centre**. Choose **Download and install standard edition** or **Download and install accessibility edition**. CrumpleOS fetches the selected image from crumple-os.com and verifies its signature. Both editions include Firefox ESR and VLC and run Debian XFCE in an unprivileged LXC container. The desktop uses software rendering and the appliance's monitor, keyboard, mouse, and audio output.
+
+The accessibility edition starts **Orca** automatically when the desktop session opens. It includes eSpeak NG, the Onboard on-screen keyboard, a high-contrast theme, and XFCE's accessibility settings.
+
+Select **Enable** to start the desktop, then **Show Entertainment Centre** to switch the monitor over. Use **Show CrumpleOS console** to switch back while the desktop keeps running. From the local keyboard, use **Ctrl+Alt+F1** to show the console or **Ctrl+Alt+F8** to show the desktop. **Start automatically at boot** starts the desktop in the background and leaves the monitor on the console. **Disable** stops the desktop and clears automatic startup.
+
+**Reset desktop** erases desktop files and settings and restores the installed edition from its cached factory image. To switch editions, back up the desktop files you want to keep, select **Remove Entertainment Centre**, and install the other edition.
+
+Under **USB devices**, select the connected peripherals to give the desktop direct USB access, then choose **Save USB assignments**. Start or restart the desktop to apply the changes. Assignments follow the device on the same physical port. If you unplug a device that the running desktop has access to, CrumpleOS stops the desktop to release the assignment. USB hubs and USB storage devices are excluded. Some devices also need software in the desktop that supports direct USB access.
+
 ## Troubleshooting
 
 On the appliance, use the journal to distinguish a web listener problem from an API or privileged daemon problem. Add `-f` to follow a unit while reproducing the issue.
@@ -60,6 +74,7 @@ On the appliance, use the journal to distinguish a web listener problem from an 
 sudo journalctl -b -u crumple-uid -u crumpled -u crumple-systemd
 sudo journalctl -b -u crumple-storage -u crumple-smb
 sudo journalctl -b -u crumple-update
+sudo journalctl -b -u crumple-entertainment -u crumple-entertainment-display -u crumple-entertainment-audio
 ```
 
 - If local discovery fails after a hostname change, connect by IP while you check name resolution.
