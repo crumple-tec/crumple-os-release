@@ -1,5 +1,22 @@
 # CrumpleOS changelog
 
+## v0.6.0 (2026-12-18)
+
+### Apps
+
+- Added an app proxy for apps that don't directly expose their ports via the host. Proxied apps open over HTTPS on dedicated ports using the appliance's existing IP address or hostname. No separate app DNS records are needed.
+- Administrators can require CrumpleOS sign-in and grant access to specific users and groups in **App Settings**. Sign-in is required by default.
+
+### System Update
+
+- Added automatic update settings with three modes: **Disabled** (the default), **Download only**, and **Download and install**.
+- When enabled, CrumpleOS checks for newer releases every six hours. Download-only mode stages the bundle for manual installation. Automatic installation requires confirmation because it may restart the appliance.
+
+### Setup wizard
+
+- Configure the hostname and optional domain name on the same page during first-run setup.
+- Choose **Disabled**, **Download only**, or **Download and install** on the next page. Automatic updates start disabled, and the selected mode takes effect when setup completes.
+
 ## v0.5.1 (2012-12-17)
 
 ### System
