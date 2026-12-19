@@ -75,6 +75,7 @@ sudo journalctl -b -u crumple-uid -u crumpled -u crumple-systemd
 sudo journalctl -b -u crumple-storage -u crumple-smb
 sudo journalctl -b -u crumple-update
 sudo journalctl -b -u crumple-entertainment -u crumple-entertainment-display -u crumple-entertainment-audio
+sudo journalctl -b -u crumple-entertainment-extract --no-pager -l
 ```
 
 - If local discovery fails after a hostname change, connect by IP while you check name resolution.
