@@ -4,6 +4,17 @@
 
 ### Entertainment Centre
 
+- Fixed an issue causing installation and startup to fail.
+- Fixed an issue causing startup to fail when USB devices were assigned to Entertainment Centre.
+
+### System Update
+
+- Fixed various UI related inconsistencies.
+
+## v0.8.0 (2027-12-18)
+
+### Entertainment Centre
+
 - Administrators can install a signed Debian XFCE desktop from crumple-os.com in **Settings → Entertainment Centre**. The desktop runs in an unprivileged LXC container on x86-64 appliances and includes Firefox ESR and VLC.
 - Enable or disable the desktop, start it automatically at boot, or switch the appliance's monitor between the CrumpleOS console and the desktop.
 - Reset the desktop from the cached image without downloading it again. Reset erases desktop files and settings. Removing the Entertainment Centre also deletes the cached image.
