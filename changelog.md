@@ -1,6 +1,27 @@
 # CrumpleOS changelog
 
-## v0.8.0 (2027-12-18)
+## v0.9.0 (2026-12-20)
+
+### Apps
+
+- The app proxy port range has been extended from 15 to 100.
+
+### Crumple Desktop
+
+- Renamed Entertainment Centre to **Crumple Desktop**. The Standard and Accessibility desktop environments are available under **Settings → Crumple Desktop**. Existing installations and image downloads carry over.
+- Administrators can share folders from mounted volumes under `/media`. Shares appear under `/mnt/crumple` in the desktop, with read-only access by default and optional write access subject to host permissions.
+
+### Storage
+
+- Added a **RAID** tab between **Disks** and **Partitions**. Administrators can create RAID 0, 1, 5, 6, and 10 groups from empty data disks and create partitions on managed arrays.
+- Added member health and sync progress, consistency checks and repair, spare and replacement disks, failed-member removal, and automatic assembly before storage mounts at boot.
+
+### Network
+
+- Administrators can remove bridges created in CrumpleOS from **Settings → Network**. The adapter returns to a standalone Ethernet connection. NetworkManager rolls back the change if it is not confirmed within 90 seconds.
+- Disconnect any virtual machines or other interfaces attached to the bridge before removing it.
+
+## v0.8.1 (2027-12-19)
 
 ### Entertainment Centre
 
