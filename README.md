@@ -16,15 +16,20 @@ See the [changelog](changelog.md) for release notes.
 
 ### Storage and File Manager
 
-**Settings → Storage** has three tabs.
+**Settings → Storage** has four tabs.
 
 | Tab | What you can do |
 | --- | --- |
 | **Disks** | Inspect device names, sizes, and storage types. Create a partition table or erase a selected data drive. |
-| **Partitions** | Inspect filesystem labels, total capacity, and used and free space where available. Create, format, mount, unmount, or delete partitions. New partitions support ext4 and Btrfs. |
+| **RAID** | Create Linux software RAID groups and view member disks, degraded status, and sync progress. |
+| **Partitions** | Inspect capacity and filesystem usage. Create, format, mount, unmount, or delete ext4 and Btrfs partitions on disks and CrumpleOS RAID groups. |
 | **Locations** | Choose mounted volumes for application data and VM disks, and configure the ISO image library. |
 
-Managed partitions mount by filesystem UUID under `/media/<filesystem-label>`. The persistent mount table is `/etc/crumple/storage/fstab`. At boot, `crumple-storage.service` uses it to restore mounts. Pick distinct filesystem labels so mount paths stay unambiguous. Back up a drive before erasing it, replacing its partition table, formatting it, or deleting partitions.
+Managed partitions mount by partition UUID under `/media/<filesystem-label>`. The persistent mount table is `/etc/crumple/storage/fstab`. At boot, `crumple-storage.service` uses it to restore mounts. Pick distinct filesystem labels so mount paths stay unambiguous. Back up a drive before erasing it, replacing its partition table, formatting it, or deleting partitions.
+
+To create a RAID group, select empty data disks and choose RAID 0, 1, 5, 6, or 10. RAID 0 has no redundancy. After any initial sync completes, create a partition table on the RAID group and add partitions from the **Partitions** tab. CrumpleOS assembles its configured groups before mounting storage at boot.
+
+For redundant groups, admins can check or repair consistency, add spare or replacement disks, mark a member failed, and remove failed or spare members. A degraded group can rebuild onto an added disk. Use **Refresh** to check progress and **Assemble offline groups** after reconnecting group members. Clear the group's partitions and filesystem signatures before deleting it. Arrays managed outside CrumpleOS appear for inspection.
 
 **File Manager** is available to signed-in users. Browse mounted volumes, upload and download files, create folders, and use multiselect, cut, copy, paste, rename, and delete. Uploads and folder creation require a destination inside a mounted volume. Linux ownership and permissions govern access. Uploaded files and newly created folders are owned by the signed-in user who created them.
 
@@ -33,6 +38,7 @@ Use **Search by name** to find files and folders by part of their name. From **M
 ### Networking and system settings
 
 - **Network** manages NetworkManager interfaces and saved connections. Edit IPv4 assignment (automatic/DHCP or manual), DNS, and adapter MTU where supported. Set the hostname and optional DNS domain. To make a host bridge available to CrumpleVM, select an adapter in Network settings and confirm the change while the dashboard is reachable.
+- To remove a bridge, disconnect any VMs using it, then choose **Remove bridge** and **Confirm removal** under **Settings → Network → Network bridges**. The adapter returns to a standalone Ethernet connection. If you lose access before confirming, NetworkManager rolls the change back after 90 seconds.
 - **Users and groups** manages accounts and memberships used by appliance services. Administrative settings, shutdown, and reboot require an administrator account.
 - **System Update** can check crumple-os.com for a release newer than the installed version. Review the version and confirm to download and install it. Automatic updates are disabled by default. Choose **Download only** to stage each new release for manual installation or **Download and install** to apply updates automatically and restart. You can also upload a Rugix `.rugixb` bundle through the browser. CrumpleOS verifies the bundle signature against the update certificate installed with the OS.
 - **Factory Reset** clears persistent appliance state and reboots into first-run setup. Accounts, saved network configuration, and mount entries are removed. Files on separately managed data disks remain on those disks. Back up the settings and data you need before resetting.
@@ -54,15 +60,17 @@ Use **Search by name** to find files and folders by part of their name. From **M
 - **App Store** uses the maintained CrumpleOS catalog. Configure an application volume before installing apps. CrumpleOS uses Docker Compose to run curated app definitions and stores app data beneath `CrumpleApps` on the selected volume. A desktop app icon opens its web interface. The administrator options menu provides start and stop, autostart, settings, logs, and uninstall with an optional app-data removal checkbox. App settings let you edit environment variables and mount existing folders from your storage. The store marks available updates and lets administrators review and apply them.
 - **CrumpleVM** uses libvirt and QEMU. Configure VM storage and the ISO library in **Settings → Storage → Locations**. Create a VM with its basic hardware and boot settings, then edit advanced settings as needed. Use the browser console for interactive access. Choose a host bridge for bridged networking when one has been configured. VM files are stored under `CrumpleVM` on the selected volume.
 
-### Entertainment Centre
+### Crumple Desktop
 
-On an x86-64 appliance with a local display, sign in as an administrator and open **Settings → Entertainment Centre**. Choose **Download and install standard edition** or **Download and install accessibility edition**. CrumpleOS fetches the selected image from crumple-os.com and verifies its signature. Both editions include Firefox ESR and VLC and run Debian XFCE in an unprivileged LXC container. The desktop uses software rendering and the appliance's monitor, keyboard, mouse, and audio output.
+On an x86-64 appliance with a local display, sign in as an administrator and open **Settings → Crumple Desktop**. Choose **Install Standard** or **Install Accessibility**. CrumpleOS fetches the selected environment from crumple-os.com and verifies its signature. Both environments include Firefox ESR and VLC and run Debian XFCE in an unprivileged LXC container. The desktop uses software rendering and the appliance's monitor, keyboard, mouse, and audio output.
 
-The accessibility edition starts **Orca** automatically when the desktop session opens. It includes eSpeak NG, the Onboard on-screen keyboard, a high-contrast theme, and XFCE's accessibility settings.
+The Accessibility environment starts **Orca** automatically when the desktop session opens. It includes eSpeak NG, the Onboard on-screen keyboard, a high-contrast theme, and XFCE's accessibility settings.
 
-Select **Enable** to start the desktop, then **Show Entertainment Centre** to switch the monitor over. Use **Show CrumpleOS console** to switch back while the desktop keeps running. From the local keyboard, use **Ctrl+Alt+F1** to show the console or **Ctrl+Alt+F8** to show the desktop. **Start automatically at boot** starts the desktop in the background and leaves the monitor on the console. **Disable** stops the desktop and clears automatic startup.
+Select **Enable** to start the desktop, then **Show Crumple Desktop** to switch the monitor over. Use **Show CrumpleOS console** to switch back while the desktop keeps running. From the local keyboard, use **Ctrl+Alt+F1** to show the console or **Ctrl+Alt+F8** to show the desktop. **Start automatically at boot** starts the desktop in the background and leaves the monitor on the console. **Disable** stops the desktop and clears automatic startup.
 
-**Reset desktop** erases desktop files and settings and restores the installed edition from its cached factory image. To switch editions, back up the desktop files you want to keep, select **Remove Entertainment Centre**, and install the other edition.
+Under **Shared folders**, enter a directory on a mounted volume, such as `/media/Data/Movies`, and choose a name for it inside the desktop. Shares are read-only by default. Start or restart the desktop to access them under `/mnt/crumple/<name>`. Host permissions still apply to the desktop account, which uses UID and GID `1001000` on the host. Removing a share takes effect at the next start and keeps its files on the host.
+
+**Reset desktop** erases desktop files and settings and restores the installed environment from its cached factory image. To switch environments, back up the desktop files you want to keep, select **Remove Crumple Desktop**, and install the other environment.
 
 Under **USB devices**, select the connected peripherals to give the desktop direct USB access, then choose **Save USB assignments**. Start or restart the desktop to apply the changes. Assignments follow the device on the same physical port. If you unplug a device that the running desktop has access to, CrumpleOS stops the desktop to release the assignment. USB hubs and USB storage devices are excluded. Some devices also need software in the desktop that supports direct USB access.
 
@@ -74,8 +82,8 @@ On the appliance, use the journal to distinguish a web listener problem from an 
 sudo journalctl -b -u crumple-uid -u crumpled -u crumple-systemd
 sudo journalctl -b -u crumple-storage -u crumple-smb
 sudo journalctl -b -u crumple-update
-sudo journalctl -b -u crumple-entertainment -u crumple-entertainment-display -u crumple-entertainment-audio
-sudo journalctl -b -u crumple-entertainment-extract --no-pager -l
+sudo journalctl -b -u crumple-desktop -u crumple-desktop-display -u crumple-desktop-audio
+sudo journalctl -b -u crumple-desktop-extract --no-pager -l
 ```
 
 - If local discovery fails after a hostname change, connect by IP while you check name resolution.
