@@ -1,5 +1,24 @@
 # CrumpleOS changelog
 
+## v1.0.0 (2026-12-22)
+
+### CrumpleVM
+
+- Added **NAT with port forwarding**. Administrators can map TCP or UDP ports on the appliance to guest ports when creating a VM or editing a stopped VM.
+- Each rule can listen on a specific appliance IPv4 address or on all IPv4 interfaces. CrumpleVM checks for conflicting assignments and reserved app proxy ports.
+
+### Crumple Desktop
+
+- Crumple Desktop restores the last selected display when it starts, including at boot when automatic startup is enabled. If the CrumpleOS console was selected, the desktop starts in the background.
+
+### Storage
+
+- Single disk systems are now properly supported with a default **CrumpleData** volume for storing data, apps and VMs.
+
+### UI
+
+- Improved UI navigation for storage devices, SMB shares, File Manager and CrumpleVM with semantic lists.
+
 ## v0.9.0 (2026-12-20)
 
 ### Apps
