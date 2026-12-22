@@ -9,7 +9,7 @@ See the [changelog](changelog.md) for release notes.
 1. **Install the OS.** If CrumpleOS is already installed, skip to the next step. Otherwise, obtain the CrumpleOS disk image and the matching installer ISO and access details from your distributor. Follow the [live installer guide](installer/README.md) to write the disk image (`.img`, `.img.gz`, or `.img.xz`) to your target disk. Installation replaces the contents of that disk.
 2. **Open the dashboard.** Connect the machine to the network and open `https://crumple.local/` if local discovery resolves it. Otherwise, look up the machine's address in your router's DHCP leases and use `https://<appliance-ip>/`. CrumpleOS generates a self-signed certificate on first boot, so verify the appliance's identity before accepting a browser certificate exception.
 3. **Complete setup.** On the welcome page, select **Setup**, enter your name, username, and password, then choose the device hostname and optional domain name. On the next screen, choose how to handle automatic updates. The final screen opens the dashboard. Use the appliance's IP address if local discovery has yet to pick up the new hostname.
-4. **Prepare data storage.** In **Settings → Storage**, create or select a partition on a data disk and mount it. Open **Locations** to configure where Docker apps, VM disks, and ISO images should live.
+4. **Prepare data storage.** Use the built-in CrumpleData volume, or open **Settings → Storage** and mount a partition on a separate data disk. Open **Locations** to configure where Docker apps, VM disks, and ISO images should live.
 5. **Enable services as needed.** The **Services** page controls the Web UI, SSH, SMB, Tailscale remote access, and Shared Folder Sync.
 
 ## Using the appliance
@@ -17,6 +17,8 @@ See the [changelog](changelog.md) for release notes.
 ### Storage and File Manager
 
 **Settings → Storage** has four tabs.
+
+**CrumpleData** is the built-in volume on the system disk. Use its **Files** folder in File Manager and select **CrumpleData** in **Storage Locations** for apps, VMs, or ISO images. It is mounted at `/media/CrumpleData` and linked from `/mnt/CrumpleData`. It persists across restarts and system updates.
 
 | Tab | What you can do |
 | --- | --- |
@@ -41,7 +43,7 @@ Use **Search by name** to find files and folders by part of their name. From **M
 - To remove a bridge, disconnect any VMs using it, then choose **Remove bridge** and **Confirm removal** under **Settings → Network → Network bridges**. The adapter returns to a standalone Ethernet connection. If you lose access before confirming, NetworkManager rolls the change back after 90 seconds.
 - **Users and groups** manages accounts and memberships used by appliance services. Administrative settings, shutdown, and reboot require an administrator account.
 - **System Update** can check crumple-os.com for a release newer than the installed version. Review the version and confirm to download and install it. Automatic updates are disabled by default. Choose **Download only** to stage each new release for manual installation or **Download and install** to apply updates automatically and restart. You can also upload a Rugix `.rugixb` bundle through the browser. CrumpleOS verifies the bundle signature against the update certificate installed with the OS.
-- **Factory Reset** clears persistent appliance state and reboots into first-run setup. Accounts, saved network configuration, and mount entries are removed. Files on separately managed data disks remain on those disks. Back up the settings and data you need before resetting.
+- **Factory Reset** clears persistent appliance state, including CrumpleData, and reboots into first-run setup. Accounts, saved network configuration, and mount entries are removed. Files on separately managed data disks remain on those disks. Back up the settings and data you need before resetting.
 
 ### Services
 
@@ -59,6 +61,7 @@ Use **Search by name** to find files and folders by part of their name. From **M
 
 - **App Store** uses the maintained CrumpleOS catalog. Configure an application volume before installing apps. CrumpleOS uses Docker Compose to run curated app definitions and stores app data beneath `CrumpleApps` on the selected volume. A desktop app icon opens its web interface. The administrator options menu provides start and stop, autostart, settings, logs, and uninstall with an optional app-data removal checkbox. App settings let you edit environment variables and mount existing folders from your storage. The store marks available updates and lets administrators review and apply them.
 - **CrumpleVM** uses libvirt and QEMU. Configure VM storage and the ISO library in **Settings → Storage → Locations**. Create a VM with its basic hardware and boot settings, then edit advanced settings as needed. Use the browser console for interactive access. Choose a host bridge for bridged networking when one has been configured. VM files are stored under `CrumpleVM` on the selected volume.
+- To forward ports, edit a stopped VM and select **NAT with port forwarding**. Add a TCP or UDP rule with the appliance's host port and the guest service's port. Optionally enter the appliance IPv4 address to listen on. Leave it blank to listen on all IPv4 interfaces. When switching from **Default NAT**, configure the guest to obtain its network settings automatically. Start the VM and connect from another machine using the appliance's IPv4 address and the host port.
 
 ### Crumple Desktop
 
@@ -66,7 +69,7 @@ On an x86-64 appliance with a local display, sign in as an administrator and ope
 
 The Accessibility environment starts **Orca** automatically when the desktop session opens. It includes eSpeak NG, the Onboard on-screen keyboard, a high-contrast theme, and XFCE's accessibility settings.
 
-Select **Enable** to start the desktop, then **Show Crumple Desktop** to switch the monitor over. Use **Show CrumpleOS console** to switch back while the desktop keeps running. From the local keyboard, use **Ctrl+Alt+F1** to show the console or **Ctrl+Alt+F8** to show the desktop. **Start automatically at boot** starts the desktop in the background and leaves the monitor on the console. **Disable** stops the desktop and clears automatic startup.
+Select **Enable** to start the desktop. Use **Show Crumple Desktop** or **Show CrumpleOS console** to switch the monitor. From the local keyboard, use **Ctrl+Alt+F1** to show the console or **Ctrl+Alt+F8** to show the desktop. Crumple Desktop restores the last selected display when it starts, including when **Start automatically at boot** is enabled. **Disable** stops the desktop and clears automatic startup.
 
 Under **Shared folders**, enter a directory on a mounted volume, such as `/media/Data/Movies`, and choose a name for it inside the desktop. Shares are read-only by default. Start or restart the desktop to access them under `/mnt/crumple/<name>`. Host permissions still apply to the desktop account, which uses UID and GID `1001000` on the host. Removing a share takes effect at the next start and keeps its files on the host.
 
