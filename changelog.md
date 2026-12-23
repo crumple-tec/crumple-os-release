@@ -1,5 +1,12 @@
 # CrumpleOS changelog
 
+## v1.0.1 (2026-12-23)
+
+### Apps
+
+- Added **Open shell** to the desktop menu for installed apps. Administrators can choose a running container and run commands one line at a time with live output. The shell uses the container's configured user and requires `/bin/sh`.
+- Admins can now  mount user-owned folders on mounted volumes under `/media`. Mounts no longer need to be owned by root. Administrators can browse for a folder or enter its path. Existing ownership and permissions continue to control access, and the **Read only** option controls whether the app can write. Save an existing app's settings to switch its mounts to the new handling.
+
 ## v1.0.0 (2026-12-22)
 
 ### CrumpleVM
