@@ -1,5 +1,21 @@
 # CrumpleOS changelog
 
+## v1.0.2 (In development)
+
+### Apps
+
+- Fixed an issue that left some apps stopped after reboot even when autostart was enabled. CrumpleOS now starts enabled apps after storage and Docker are ready, starting enabled dependencies first.
+
+- Added **Show updates** to the App Store. The button shows how many updates are available and filters the catalog to those apps.
+- CrumpleOS checks for app updates every six hours, even when the store is closed. Failed checks retry after five minutes. Installing an update still requires administrator approval.
+- The store and update dialog now show package revisions when an app changes without a version bump.
+
+### Notifications
+
+- System update alerts now stay pending across reboots until Pushover accepts them. CrumpleOS retries temporary delivery failures.
+- Added storage space monitoring under **Settings → Notifications**. CrumpleOS checks mounted volumes every five minutes and warns once per volume when free space reaches the configured threshold, which defaults to 10%.
+- Optional recovery alerts let you know when free space reaches five percentage points above the warning threshold.
+
 ## v1.0.1 (2026-12-23)
 
 ### Apps
