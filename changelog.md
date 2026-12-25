@@ -1,6 +1,12 @@
 # CrumpleOS changelog
 
-## v1.0.2 (In development)
+## v1.0.3 (2026-12-25)
+
+### Notifications
+
+- Fixed the Notifications page. The API returns Percent and Path, but the page only looked for lowercase names. It now accepts both formats and shows Free space unavailable when a reading is missing.
+
+## v1.0.2 (2026-12-24)
 
 ### Apps
 
