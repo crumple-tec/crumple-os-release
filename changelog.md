@@ -113,20 +113,20 @@
 - Configure the hostname and optional domain name on the same page during first-run setup.
 - Choose **Disabled**, **Download only**, or **Download and install** on the next page. Automatic updates start disabled, and the selected mode takes effect when setup completes.
 
-## v0.5.1 (2012-12-17)
+## v0.5.1 (2026-12-17)
 
 ### System
 
 - Improves security by removing root login support as we near stable release.
 
-## v0.5 (2012-12-16)
+## v0.5 (2026-12-16)
 
 ### Apps
 
 - CrumpleOS now uses its own curated app catalog. Packages with unresolved dependencies, lifecycle hooks, or host requirements are held for review.
 - For the first stable release, we recommend a fresh installation. If you reuse a prerelease installation, back up the data you want to keep, reset CrumpleOS settings, and clear old CrumpleOS-managed app data before reinstalling apps.
 
-## v0.4 (2012-12-16)
+## v0.4 (2026-12-16)
 
 ### File Manager
 
@@ -143,7 +143,7 @@
 - Added a Secure Boot setting for UEFI VMs. New UEFI VMs default to Secure Boot off so they can boot unsigned installation ISOs.
 - If an installer reports **Access Denied** at UEFI boot, shut down the VM, disable Secure Boot, and select **Installer ISO first**. Changing Secure Boot on an existing VM initializes fresh UEFI variables and can reset its boot entries.
 
-## v0.3 (2012-12-16)
+## v0.3 (2026-12-16)
 
 ### Notifications
 
