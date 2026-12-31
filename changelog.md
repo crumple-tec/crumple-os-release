@@ -1,5 +1,55 @@
 # CrumpleOS changelog
 
+## v1.1.0 (2026-12-31)
+
+### Web interface
+
+- Added the CrumpleOS icon to the appliance interface, including browser tabs. Every appliance page now links to crumple-os.com in its footer.
+
+### User accounts
+
+- Administrators can no longer delete their own account or the last remaining user account. The Users page disables **Delete** and explains why. The API also enforces both restrictions.
+
+### Resource monitor
+
+- Added a live resource monitor for administrators. It shows CPU, memory and swap usage and network traffic per interface. You can pause and resume the two-second refresh.
+
+### Scheduled Tasks
+
+- Administrators can now create and manage systemd timers under **Settings → Scheduled Tasks**. Each task runs a shell command as a selected CrumpleOS user. The page shows the next run and last recorded result and supports manual runs.
+- CrumpleOS restores enabled timers on startup and runs each task once if it missed scheduled runs while the appliance was off.
+
+### Apps
+
+- Select an app name in the App Store to open its information page. It shows the full description, developer, category, versions and available links to the website, source repository and support. The store cards keep their taglines and controls.
+- The App Store now supports up to three simultaneous installations. Each Install button shows the current stage (**Preparing**, **Downloading images**, or **Starting**). Refreshing the page resumes tracking active installations.
+- Added an optional **Remove Docker images** checkbox to app uninstall. Administrators can remove unused images while keeping saved app data. Images used by other containers are preserved.
+- Fixed an uninstall bug that left saved files and settings behind when **Remove app data** was checked. Uninstall now removes both current and legacy data directories for the selected app while preserving shared storage.
+- Added NVIDIA Container Toolkit and optional GPU access for Docker apps. The amd64 EFI image includes NVIDIA compute drivers. Docker keeps its existing default runtime.
+- Fixed an installation error that placed packaged configuration files outside the directory Docker expects. This could leave apps such as Kokoro and OpenReader stuck before their containers started.
+- **Start** now restores missing configuration files from their previous location without overwriting existing files. It also creates missing containers after an interrupted installation.
+- New apps that use the existing package format become available after a catalog refresh. App manifests now define proxy ports and request size limits, so adding an app requires no OS update.
+- CrumpleOS discovers installed apps from project records and Docker labels. Installed apps remain visible even if the store removes their catalog entries.
+- Fresh installations need an online catalog refresh to browse the store. CrumpleOS caches the last successful refresh for offline browsing.
+
+### File Manager
+
+- Added **Mount SMB share** to File Manager. Signed-in users can connect to an SMB 3 server by hostname or IPv4 address, using a remote account or guest access. Read-only access is optional.
+- Mounted shares appear under **Mounted volumes** for the connecting user. Select **Disconnect** to remove a share. Connections last until disconnect or reboot, and CrumpleOS doesn’t save the password for reconnection.
+
+### Network
+
+- Fixed a spurious NetworkManager error after creating a bridge. CrumpleOS now retries the status check if the old connection disappears during the switch to the bridge.
+
+### Storage
+
+- Added an **iSCSI** tab for connecting to targets by IP address and target name, with optional one-way CHAP authentication. Administrators can view and rescan LUNs. CrumpleOS reconnects saved targets before restoring mounts at boot.
+- Administrators can create GPT partition tables on connected LUNs and create, format, mount, unmount, or delete ext4 and Btrfs partitions under **Partitions**.
+
+### CrumpleVM
+
+- Added **Import VM** for standalone IMG, RAW, QCOW2, VHD, VHDX and VMDK disk images. Administrators can browse mounted storage, choose the guest firmware and disk controller, and import the disk in the background. CrumpleVM creates a separate QCOW2 disk and preserves the original.
+
 ## v1.0.3 (2026-12-25)
 
 ### Notifications
