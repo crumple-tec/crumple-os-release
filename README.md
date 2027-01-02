@@ -20,6 +20,14 @@ Sign in as an administrator and select **Resource monitor** in the main navigati
 
 Choose **Pause updates** to keep the current readings on screen. Choose **Resume updates** to start measuring again.
 
+### Performance and swap
+
+Sign in as an administrator and open **Settings → Performance**. CrumpleOS enables a 2 GiB swap file by default. The page shows whether the file is active, its size and how much is in use.
+
+To resize it, enter a value from 256 to 16384 MiB and select **Save changes**. To release the space, clear **Enable swap** and save. Changes take effect without restarting. CrumpleOS restores your settings at boot.
+
+Resizing requires room for the old and new files at the same time, plus 512 MiB of free system storage. If the system cannot move swapped data back into memory, close some apps and try again.
+
 ### Storage and File Manager
 
 **Settings → Storage** has five tabs.
@@ -53,6 +61,12 @@ Before selecting **Disconnect and forget**, stop using the target and unmount it
 
 Use **Search by name** to find files and folders by part of their name. From **Mounted storage**, search covers all mounted volumes. From a folder, it covers that folder and its subfolders. Use the results to download a file, open a folder, or jump to the containing folder. Search follows the same access permissions as browsing.
 
+#### Compress and extract files
+
+Inside a mounted volume, select one or more files or folders and choose **Compress**. Enter a name for the ZIP archive and confirm. File Manager creates one archive in the current folder and adds the `.zip` extension if needed.
+
+To unpack a ZIP, TAR, TAR.GZ or TGZ archive, select it and choose **Extract**. Enter a name for a new folder in the current directory and confirm. Both actions use your account permissions and stop if the destination already exists. Extraction rejects paths that escape the destination, links and special files.
+
 #### Mount a remote SMB share
 
 1. In **File Manager**, select **Mount SMB share**. Enter the SMB 3 server's hostname or IPv4 address and the share name separately. For `//nas.local/Photos`, enter `nas.local` and `Photos`.
@@ -69,6 +83,14 @@ Finish any file transfers before selecting **Disconnect** next to the share. Con
 - **Users and groups** manages accounts and memberships used by appliance services. Administrative settings, shutdown, and reboot require an administrator account.
 - **System Update** can check crumple-os.com for a release newer than the installed version. Review the version and confirm to download and install it. Automatic updates are disabled by default. Choose **Download only** to stage each new release for manual installation or **Download and install** to apply updates automatically and restart. You can also upload a Rugix `.rugixb` bundle through the browser. CrumpleOS verifies the bundle signature against the update certificate installed with the OS.
 - **Factory Reset** clears persistent appliance state, including CrumpleData, and reboots into first-run setup. Accounts, saved network configuration, and mount entries are removed. Files on separately managed data disks remain on those disks. Back up the settings and data you need before resetting.
+
+### Date and Time
+
+Sign in as an administrator and open **Settings → Date and Time**. Check the local time and synchronization status on the appliance, then choose a time zone. Scheduled tasks use server time by default.
+
+Keep **Synchronize automatically over the network** selected to use network time. To set the clock manually, clear the checkbox and enter the date and time in the selected time zone. Leave the field blank to keep the current clock time. If a daylight-saving transition skips or repeats the time you entered, choose another time.
+
+Select **Save changes**. CrumpleOS restores the time zone and synchronization mode at startup.
 
 ### Scheduled Tasks
 
