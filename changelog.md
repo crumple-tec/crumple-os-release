@@ -1,5 +1,27 @@
 # CrumpleOS changelog
 
+## v1.1.1 (2027-01-02)
+
+### System Update
+
+- After an update, the dashboard opens **What’s new** with changes from every release since your previous version, including the version now running. If CrumpleOS has no record of the previous version, it shows only the current release. You can reopen the notes from the dashboard.
+
+### Date and Time
+
+- Added **Settings → Date and Time** for administrators. Choose a time zone, check synchronization status and switch between automatic network time and manual clock settings. CrumpleOS restores the time zone and synchronization mode at startup.
+
+### Performance
+
+- Added **Settings → Performance** for administrators. Swap is enabled by default at 2 GiB. You can resize or disable the swap file without rebooting and see how much is in use. CrumpleOS restores the saved settings at startup.
+
+### File Manager
+
+- Added **Compress** to create a single ZIP archive from selected files and folders. **Extract** unpacks ZIP, TAR, TAR.GZ and TGZ archives into a new folder without overwriting existing files.
+
+### Storage
+
+- Fixed a permissions issue that could prevent CrumpleOS from reading saved iSCSI targets. The system daemon now waits for the iSCSI database directory to mount and allows Open-iSCSI to write to it. If reading targets fails, the error includes the `iscsiadm` exit code.
+
 ## v1.1.0 (2026-12-31)
 
 ### Web interface
